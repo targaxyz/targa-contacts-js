@@ -1,0 +1,35 @@
+{
+  "name": "targa-contacts",
+  "version": "0.1.0",
+  "description": "Find attempts to move a conversation off a platform: phone numbers written as digits, words or spaced out, spelled-out emails, messenger handles and invitations, in five languages.",
+  "keywords": ["spam", "scam", "moderation", "trust-safety", "phone-number", "email", "contact", "whatsapp", "telegram", "obfuscation", "anti-spam", "marketplace", "dating"],
+  "homepage": "https://targa.dev/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/targaxyz/targa-contacts-js.git"
+  },
+  "bugs": "https://github.com/targaxyz/targa-contacts-js/issues",
+  "license": "MIT",
+  "author": "Targa (https://targa.dev)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "files": ["src", "LICENSE-UNICODE", "llms.txt"],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "targa-finding": "^0.1.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:data": "node scripts/build-data.mjs"
+  }
+}

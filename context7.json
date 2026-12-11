@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "targa-contacts (JavaScript)",
+  "description": "Find phone numbers, emails and messenger handles in text, including the ones written to get past a filter (digits as words, spaced digits, \"anna at gmail dot com\", \"add me on whatsapp\"), in JavaScript and TypeScript.",
+  "folders": [],
+  "excludeFolders": ["test", "scripts", "data"],
+  "excludeFiles": ["src/data.js"],
+  "rules": [
+    "Import named functions: `import { find, findWith } from \"targa-contacts\"`. The package is ESM only.",
+    "Findings are targa-finding objects: match on `label` and `reasons[].code`, never on `detail`.",
+    "Use `text.slice(f.span.start, f.span.end)` for what was written; `span.byteStart`/`byteEnd` are UTF-8 offsets for Rust interop.",
+    "Act on confidence \"high\" automatically; treat \"medium\" as a signal for review and \"low\" only together with other signals.",
+    "Put the platform's own support numbers, addresses, handles and domains in `findWith(text, { allow: { ... } })` so they are never reported."
+  ]
+}

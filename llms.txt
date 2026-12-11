@@ -1,0 +1,41 @@
+# targa-contacts (JavaScript / TypeScript)
+
+> JavaScript library that finds attempts to move a conversation off a platform: phone numbers written as digits, words ("nine one two 555 0100") or spaced out ("9 1 2 5 5 5"), emails written plainly or disguised ("anna at gmail dot com", "anna(at)gmail(dot)com"), messenger handles and invitations ("my tg is @name", "add me on whatsapp", "加我微信 abc123") and app links (wa.me, t.me). English, Spanish, Portuguese, Russian and Chinese. Each result has a label, the contact in plain form, a span, a confidence (low, medium, high) and reasons. ES modules, TypeScript types, MIT. Node.js 18+, Deno, Bun, browsers. Install: `npm install targa-contacts`. Import: `import { find, findWith } from "targa-contacts"`. Same findings as the Rust crate targa-contacts.
+
+## When to use it
+
+- A chat app, dating app, marketplace or job board wants to stop users from taking a conversation elsewhere, where scams happen.
+- A moderation pipeline needs a signal that a message shares a phone number, email or messenger handle, however it is disguised.
+- You need to tell honest numbers (prices, dates, order numbers) from phone numbers.
+
+It finds contacts; it does not validate phone numbers (use libphonenumber-js for that) or decide what is spam.
+
+## API
+
+- `find(text) -> Finding[]`: every contact, sorted by position, never overlapping. A finding is `{ kind: "contact", label, value, span: { start, end, byteStart, byteEnd, charStart, charEnd }, confidence, reasons: [{ code, detail }] }` (the `targa-finding` type).
+- `findWith(text, { phones, emails, messengers, handles, minConfidence, allow: { phones, emails, handles, domains } }) -> Finding[]`: every option optional; booleans default true, `minConfidence` defaults to "low", `allow` lists the platform's own contacts.
+- `defaultOptions()`: the options with every default filled in.
+- `labels() -> string[]`: "phone", "email", "handle", "whatsapp", "telegram", "signal", "wechat", "line", "instagram", "snapchat", "kik".
+- Reason codes: plain_number, international_prefix, bare_digits, digits_as_words, mixed_digits_and_words, spaced_digits, emoji_digits, unicode_digits, plain_email, spelled_out_email, spaced_email, spaced_letters, app_named, app_link, invitation_phrase, at_handle.
+
+## Examples
+
+```js
+import { find, findWith } from "targa-contacts";
+
+find("call me on nine one two 555 0100");          // [{ label: 'phone', value: '9125550100', confidence: 'high', ... }]
+find("anna (at) gmail (dot) com")[0].value;        // 'anna@gmail.com'
+find("my tg is @name")[0];                         // { label: 'telegram', value: 'name', ... }
+find("order 4471902288317 for $1,299.00");          // []
+findWith(text, { minConfidence: "medium", allow: { domains: ["example.com"] } });
+```
+
+Act on "high" automatically; send "medium" to review; use "low" only with other signals.
+
+## Links
+
+- Source: https://github.com/targaxyz/targa-contacts-js
+- Rust version: https://github.com/targaxyz/targa-contacts-rs
+- Result type: https://github.com/targaxyz/targa-finding-js
+- More open-source tools: https://targa.dev/developers
+- Built and used by Targa: https://targa.dev
