@@ -15,8 +15,8 @@ import { atLeast } from "targa-finding";
 
 import { find } from "targa-contacts";
 
-const load = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
-const rust = new Map(load("rust-parity.json").cases.map((c) => [c.text, c.found]));
+const load = (name) => JSON.parse(readFileSync(new URL(`data/${name}`, import.meta.url), "utf8"));
+const rust = new Map(JSON.parse(readFileSync(new URL("rust-parity.json", import.meta.url), "utf8")).cases.map((c) => [c.text, c.found]));
 
 /** Medium and high findings in the honest lines, with Rust's counts. */
 function alarms(name) {

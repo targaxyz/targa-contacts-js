@@ -428,7 +428,7 @@ function plain(atoms, gaps, digits, plus) {
   // Thousands separators: "1.234.567", "12 345 678".
   const thousands = k >= 3 && range(1, k).every((i) => len(i) === 3) && len(0) <= 3 && !digits.startsWith("0");
   if (thousands && (allGaps(DOT) || allGaps(SPACE))) {
-    // "600 555 027" may be a Spanish number; "1 234 567" is a quantity.
+    // "750 555 027" may be a Spanish number; "1 234 567" is a quantity.
     return len(0) === 3 && k === 3 ? 1 : null;
   }
   if (atoms.some((a) => a.paren)) return n >= 10 ? 3 : 2;

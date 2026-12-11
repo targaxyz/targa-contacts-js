@@ -4,7 +4,7 @@
 // somewhere else". This module reads a message and returns every phone
 // number, email address and messenger handle or invitation in it, including
 // the ones written to get past a filter: digits as words, digits spaced out,
-// "anna at gmail dot com", "add me on whatsapp", wa.me links.
+// "sampleuser at gmail dot com", "add me on whatsapp", wa.me links.
 //
 // The JavaScript port of the Rust crate targa-contacts: the same rule files,
 // the same tokenizer and scanners, the same findings.

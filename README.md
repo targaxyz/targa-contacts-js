@@ -7,7 +7,7 @@ Find attempts to move a conversation off your platform: phone numbers, emails an
 
 Most romance, investment and job scams start the same way: "let's talk
 somewhere else". The contact is rarely written plainly. It comes as "nine 1
-two 555 0100", "anna at gmail dot com", "add me on whatsapp", "v信 abc123".
+two 555 0100", "sampleuser at gmail dot com", "add me on whatsapp", "v信 abc123".
 This library reads a message and returns every contact in it with a label,
 the contact in plain form, where it sits, how sure it is and why.
 
@@ -37,7 +37,7 @@ It works with pnpm, yarn, Bun and Deno (`npm:targa-contacts`).
 ```js
 import { find, findWith } from "targa-contacts";
 
-const text = "call me on nine one two 555 0100 or anna (at) gmail (dot) com";
+const text = "call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com";
 const [phone, email] = find(text);
 
 phone.label;                                 // 'phone'
@@ -45,7 +45,7 @@ phone.value;                                 // '9125550100'
 phone.confidence;                            // 'high'
 phone.reasons.map((r) => r.code);            // ['mixed_digits_and_words', 'invitation_phrase']
 text.slice(phone.span.start, phone.span.end); // 'nine one two 555 0100'
-email.value;                                 // 'anna@gmail.com'
+email.value;                                 // 'sampleuser@gmail.com'
 
 // An app name and its handle are one finding, labelled with the app.
 find("加我微信 abc_123")[0];                  // { label: 'wechat', value: 'abc_123', ... }
@@ -83,7 +83,7 @@ writes.
 | `label` | What is found |
 |---|---|
 | `phone` | A phone number in digits ("+1 (912) 555-0100", "912.555.0100"), in words ("nine one two five five five oh one hundred", "double five", "triple 0"), mixed ("nine 1 two 555 0100") or separated digit by digit ("5 5 5 - 0 1 0 0"). Digits of any script (fullwidth, Arabic-Indic and every other Unicode decimal digit), keycap emoji and circled digits. Number words in English, Spanish, Portuguese, Russian and Chinese (一二三, 零 〇, 幺). |
-| `email` | An email, plain or disguised: "anna at gmail dot com", "anna(at)gmail(dot)com", "anna [at] gmail [dot] com", "anna @ gmail . com", "a n n a @ gmail . com", arroba / punto / ponto, собака / точка, 艾特 / 点. |
+| `email` | An email, plain or disguised: "sampleuser at gmail dot com", "sampleuser(at)gmail(dot)com", "sampleuser [at] gmail [dot] com", "sampleuser @ gmail . com", "s a m p l e @ gmail . com", arroba / punto / ponto, собака / точка, 艾特 / 点. |
 | `whatsapp` `telegram` `signal` `wechat` `line` `instagram` `snapchat` `kik` | The app named with a handle or number ("my tg is @name", "wa: +1 912 555 0100", "微信 abc123", "912 555 0100 is my whatsapp"), an invitation ("add me on whatsapp", "加我微信", "напиши в вацап"), or the app's own link (`wa.me/…`, `t.me/…`, `signal.me/#p/…`, `line.me/ti/p/…`, `instagram.com/…`, `snapchat.com/add/…`, `kik.me/…`, `tg://resolve?domain=…`). Names include the slang and short forms people use: wa, tg, ig, insta, snap, sc, wx, vx, v信, 威信, тг, телега, ватсап, zap, wasap. |
 | `handle` | An @handle with no app named. |
 
@@ -220,7 +220,7 @@ your own.
   dodge a filter, emails and messenger handles are outside its scope. The two
   fit together: find here, validate there.
 - [`linkifyjs`](https://www.npmjs.com/package/linkifyjs) finds URLs and
-  plainly written email addresses. It does not read "anna at gmail dot com".
+  plainly written email addresses. It does not read "sampleuser at gmail dot com".
 - This library finds contacts as people write them when they do not want a
   filter to see them, names the messenger, and says how sure it is.
 

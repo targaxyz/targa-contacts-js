@@ -1,6 +1,6 @@
 # targa-contacts (JavaScript / TypeScript)
 
-> JavaScript library that finds attempts to move a conversation off a platform: phone numbers written as digits, words ("nine one two 555 0100") or spaced out ("9 1 2 5 5 5"), emails written plainly or disguised ("anna at gmail dot com", "anna(at)gmail(dot)com"), messenger handles and invitations ("my tg is @name", "add me on whatsapp", "加我微信 abc123") and app links (wa.me, t.me). English, Spanish, Portuguese, Russian and Chinese. Each result has a label, the contact in plain form, a span, a confidence (low, medium, high) and reasons. ES modules, TypeScript types, MIT. Node.js 18+, Deno, Bun, browsers. Install: `npm install targa-contacts`. Import: `import { find, findWith } from "targa-contacts"`. Same findings as the Rust crate targa-contacts.
+> JavaScript library that finds attempts to move a conversation off a platform: phone numbers written as digits, words ("nine one two 555 0100") or spaced out ("9 1 2 5 5 5"), emails written plainly or disguised ("sampleuser at gmail dot com", "sampleuser(at)gmail(dot)com"), messenger handles and invitations ("my tg is @name", "add me on whatsapp", "加我微信 abc123") and app links (wa.me, t.me). English, Spanish, Portuguese, Russian and Chinese. Each result has a label, the contact in plain form, a span, a confidence (low, medium, high) and reasons. ES modules, TypeScript types, MIT. Node.js 18+, Deno, Bun, browsers. Install: `npm install targa-contacts`. Import: `import { find, findWith } from "targa-contacts"`. Same findings as the Rust crate targa-contacts.
 
 ## When to use it
 
@@ -24,7 +24,7 @@ It finds contacts; it does not validate phone numbers (use libphonenumber-js for
 import { find, findWith } from "targa-contacts";
 
 find("call me on nine one two 555 0100");          // [{ label: 'phone', value: '9125550100', confidence: 'high', ... }]
-find("anna (at) gmail (dot) com")[0].value;        // 'anna@gmail.com'
+find("sampleuser (at) gmail (dot) com")[0].value;        // 'sampleuser@gmail.com'
 find("my tg is @name")[0];                         // { label: 'telegram', value: 'name', ... }
 find("order 4471902288317 for $1,299.00");          // []
 findWith(text, { minConfidence: "medium", allow: { domains: ["example.com"] } });

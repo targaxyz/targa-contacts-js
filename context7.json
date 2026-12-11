@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "targa-contacts (JavaScript)",
-  "description": "Find phone numbers, emails and messenger handles in text, including the ones written to get past a filter (digits as words, spaced digits, \"anna at gmail dot com\", \"add me on whatsapp\"), in JavaScript and TypeScript.",
+  "description": "Find phone numbers, emails and messenger handles in text, including the ones written to get past a filter (digits as words, spaced digits, \"sampleuser at gmail dot com\", \"add me on whatsapp\"), in JavaScript and TypeScript.",
   "folders": [],
   "excludeFolders": ["test", "scripts", "data"],
   "excludeFiles": ["src/data.js"],

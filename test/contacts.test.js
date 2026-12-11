@@ -36,8 +36,8 @@ test("phones in digits", () => {
     ["07700 900123", "07700900123", "medium"],
     ["+7 912 555-01-07", "+79125550107", "high"],
     ["8 (912) 555-01-07", "89125550107", "high"],
-    ["138 0013 8000", "13800138000", "medium"],
-    ["06 12 34 56 18", "0612345618", "medium"],
+    ["154 0015 4000", "15400154000", "medium"],
+    ["06 39 98 56 18", "0639985618", "medium"],
     ["9125550100", "9125550100", "low"],
     ["call me 9125550100", "9125550100", "medium"],
     ["call me on 912 555 0100", "9125550100", "high"],
@@ -63,15 +63,15 @@ test("phones in words and tricks", () => {
     ["9 1 2 5 5 5 0 1 0 0", "9125550100", "spaced_digits"],
     ["9-1-2-5-5-5-0-1-0-0", "9125550100", "spaced_digits"],
     ["9.1.2.5.5.5.0.1.0.0", "9125550100", "spaced_digits"],
-    ["1️⃣3️⃣8️⃣0️⃣0️⃣1️⃣3️⃣8️⃣0️⃣0️⃣0️⃣", "13800138000", "emoji_digits"],
-    ["①③⑧⓪⓪①③⑧⓪⓪⓪", "13800138000", "emoji_digits"],
-    ["seis cero cero, cinco cinco cinco, cero dos tres", "600555023", "digits_as_words"],
-    ["más treinta y cuatro 600 555 018", "+34600555018", "mixed_digits_and_words"],
-    ["um um nove oito sete meia cinco zero um zero quatro", "11987650104", "digits_as_words"],
-    ["восемь девятьсот двенадцать 555 ноль один двенадцать", "89125550112", "mixed_digits_and_words"],
-    ["плюс семь девять один два пять пять пять ноль один один три", "+79125550113", "digits_as_words"],
-    ["幺三八零零一三八零零零", "13800138000", "digits_as_words"],
-    ["一三八 0013 八零一一", "13800138011", "mixed_digits_and_words"],
+    ["1️⃣5️⃣4️⃣0️⃣0️⃣1️⃣5️⃣4️⃣0️⃣0️⃣0️⃣", "15400154000", "emoji_digits"],
+    ["①⑤④⓪⓪①⑤④⓪⓪⓪", "15400154000", "emoji_digits"],
+    ["siete cinco cero, cinco cinco cinco, cero dos tres", "750555023", "digits_as_words"],
+    ["más treinta y cuatro 750 555 018", "+34750555018", "mixed_digits_and_words"],
+    ["dois zero nove oito sete meia cinco zero um zero quatro", "20987650104", "digits_as_words"],
+    ["восемь девятьсот семьдесят 555 ноль один двенадцать", "89705550112", "mixed_digits_and_words"],
+    ["плюс семь девять семь ноль пять пять пять ноль один один три", "+79705550113", "digits_as_words"],
+    ["幺五四零零一五四零零零", "15400154000", "digits_as_words"],
+    ["一五四 0015 四零一一", "15400154011", "mixed_digits_and_words"],
   ]) {
     const f = one(text);
     assert.deepEqual([f.label, f.value], ["phone", value], text);
@@ -84,8 +84,8 @@ test("phones in words and tricks", () => {
 });
 
 test("digits of other scripts", () => {
-  const fullwidth = one("电话：１３８００１３８０００");
-  assert.equal(fullwidth.value, "13800138000");
+  const fullwidth = one("电话：１５４００１５４０００");
+  assert.equal(fullwidth.value, "15400154000");
   assert.ok(hasReason(fullwidth, "unicode_digits"));
   const arabic = one("call ٩١٢٥٥٥٠١٢٩ please");
   assert.equal(arabic.value, "9125550129");
@@ -94,22 +94,22 @@ test("digits of other scripts", () => {
 
 test("emails", () => {
   for (const [text, value, code] of [
-    ["anna@gmail.com", "anna@gmail.com", "plain_email"],
-    ["Anna.Smith+x@Mail.Example.co.uk.", "anna.smith+x@mail.example.co.uk", "plain_email"],
-    ["anna at gmail dot com", "anna@gmail.com", "spelled_out_email"],
-    ["anna(at)gmail(dot)com", "anna@gmail.com", "spelled_out_email"],
-    ["anna [at] gmail [dot] com", "anna@gmail.com", "spelled_out_email"],
-    ["anna {at} gmail {dot} com", "anna@gmail.com", "spelled_out_email"],
-    ["anna @ gmail . com", "anna@gmail.com", "spaced_email"],
-    ["anna AT gmail DOT com", "anna@gmail.com", "spelled_out_email"],
-    ["anna@gmail dot com", "anna@gmail.com", "spelled_out_email"],
-    ["anna at gmail.com", "anna@gmail.com", "spelled_out_email"],
-    ["tom dot baker at yahoo dot com", "tom.baker@yahoo.com", "spelled_out_email"],
-    ["anna arroba hotmail punto com", "anna@hotmail.com", "spelled_out_email"],
-    ["anna arroba gmail ponto com ponto br", "anna@gmail.com.br", "spelled_out_email"],
-    ["anna собака mail точка ru", "anna@mail.ru", "spelled_out_email"],
-    ["anna艾特qq点com", "anna@qq.com", "spelled_out_email"],
-    ["h a n n a h @ g m a i l . c o m", "hannah@gmail.com", "spaced_letters"],
+    ["sampleuser@gmail.com", "sampleuser@gmail.com", "plain_email"],
+    ["Sample.User+x@Mail.Example.com.", "sample.user+x@mail.example.com", "plain_email"],
+    ["sampleuser at gmail dot com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser(at)gmail(dot)com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser [at] gmail [dot] com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser {at} gmail {dot} com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser @ gmail . com", "sampleuser@gmail.com", "spaced_email"],
+    ["sampleuser AT gmail DOT com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser@gmail dot com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["sampleuser at gmail.com", "sampleuser@gmail.com", "spelled_out_email"],
+    ["test dot buyer at yahoo dot com", "test.buyer@yahoo.com", "spelled_out_email"],
+    ["sampleuser arroba hotmail punto com", "sampleuser@hotmail.com", "spelled_out_email"],
+    ["sampleuser arroba gmail ponto com ponto br", "sampleuser@gmail.com.br", "spelled_out_email"],
+    ["sampleuser собака mail точка ru", "sampleuser@mail.ru", "spelled_out_email"],
+    ["sampleuser艾特qq点com", "sampleuser@qq.com", "spelled_out_email"],
+    ["s a m p l e @ g m a i l . c o m", "sample@gmail.com", "spaced_letters"],
   ]) {
     const f = one(text);
     assert.deepEqual([f.label, f.value], ["email", value], text);
@@ -132,19 +132,19 @@ test("messengers", () => {
     ["加我微信", "wechat ", "medium"],
     ["snap: anna", "snapchat anna", "medium"],
     ["IG @name", "instagram name", "high"],
-    ["kik me anna_92", "kik anna_92", "high"],
+    ["kik me anna_92_demo", "kik anna_92_demo", "high"],
     ["kik me anna", "kik anna", "medium"],
     ["v信 abc123", "wechat abc123", "high"],
     ["威信abc123", "wechat abc123", "high"],
     ["vx: momo9527，加一下", "wechat momo9527", "high"],
     ["912 555 0100 is my whatsapp", "whatsapp 9125550100", "high"],
-    ["@anna_92 on telegram", "telegram anna_92", "high"],
+    ["@anna_92_demo on telegram", "telegram anna_92_demo", "high"],
     ["line id: mint.tea", "line mint.tea", "high"],
-    ["mi insta es @caro.dibuja", "instagram caro.dibuja", "high"],
-    ["me chama no zap 11 98765-0126", "whatsapp 11987650126", "high"],
+    ["mi insta es @caro.dibuja.demo", "instagram caro.dibuja.demo", "high"],
+    ["me chama no zap 20 98765-0126", "whatsapp 20987650126", "high"],
     ["напиши в вацап, пожалуйста", "whatsapp ", "medium"],
-    ["тг @roma_it", "telegram roma_it", "high"],
-    ["better on signal, more private, my number +34 677 555 090", "signal +34677555090", "high"],
+    ["тг @roma_it_demo", "telegram roma_it_demo", "high"],
+    ["better on signal, more private, my number +34 757 555 090", "signal +34757555090", "high"],
   ]) {
     const f = one(text);
     assert.equal(`${f.label} ${f.value}`, expected, text);
@@ -159,14 +159,14 @@ test("app links", () => {
   for (const [text, expected] of [
     ["wa.me/19125550100", "whatsapp 19125550100"],
     ["https://api.whatsapp.com/send?phone=447700900567 tap", "whatsapp 447700900567"],
-    ["t.me/anna_k", "telegram anna_k"],
-    ["https://telegram.me/anna_k", "telegram anna_k"],
-    ["tg://resolve?domain=anna_k", "telegram anna_k"],
+    ["t.me/anna_k_demo", "telegram anna_k_demo"],
+    ["https://telegram.me/anna_k_demo", "telegram anna_k_demo"],
+    ["tg://resolve?domain=anna_k_demo", "telegram anna_k_demo"],
     ["signal.me/#p/+19125550149", "signal +19125550149"],
-    ["line.me/ti/p/~anna99", "line anna99"],
-    ["https://www.instagram.com/olive_and_ink/", "instagram olive_and_ink"],
-    ["snapchat.com/add/anna.b", "snapchat anna.b"],
-    ["kik.me/anna99", "kik anna99"],
+    ["line.me/ti/p/~anna99_demo", "line anna99_demo"],
+    ["https://www.instagram.com/olive_and_ink_demo/", "instagram olive_and_ink_demo"],
+    ["snapchat.com/add/anna.b.demo", "snapchat anna.b.demo"],
+    ["kik.me/anna99_demo", "kik anna99_demo"],
   ]) {
     const f = one(text);
     assert.equal(`${f.label} ${f.value}`, expected, text);
@@ -175,24 +175,24 @@ test("app links", () => {
   }
   // A post is not a contact, and a look-alike host is not the app.
   assert.deepEqual(find("https://www.instagram.com/p/Cxyz123/ check this reel"), []);
-  assert.deepEqual(found("nott.me/anna_k and evilwa.me/123"), []);
+  assert.deepEqual(found("nott.me/anna_k_demo and evilwa.me/123"), []);
 });
 
 test("one finding for app and number", () => {
   assert.deepEqual(found("whatsapp +44 7700 900123"), ["whatsapp +447700900123"]);
-  assert.deepEqual(found("anna_k on telegram, 912 555 0100 (whatsapp)"), ["telegram anna_k", "whatsapp 9125550100"]);
-  assert.deepEqual(found("email liv.hart@gmail.com or snap livvy_h"), ["email liv.hart@gmail.com", "snapchat livvy_h"]);
+  assert.deepEqual(found("anna_k_demo on telegram, 912 555 0100 (whatsapp)"), ["telegram anna_k_demo", "whatsapp 9125550100"]);
+  assert.deepEqual(found("email test.seller@gmail.com or snap livvy_h_demo"), ["email test.seller@gmail.com", "snapchat livvy_h_demo"]);
   // "line" here is a phone line.
   assert.deepEqual(found("hit my line 912 555 0133"), ["phone 9125550133"]);
 });
 
 test("bare handles", () => {
-  const lead = one("find me @harbor_lights");
-  assert.deepEqual([lead.label, lead.value], ["handle", "harbor_lights"]);
+  const lead = one("find me @harbor_lights_demo");
+  assert.deepEqual([lead.label, lead.value], ["handle", "harbor_lights_demo"]);
   assert.equal(lead.confidence, "medium");
   assert.deepEqual(codes(lead), ["at_handle", "invitation_phrase"]);
   assert.equal(one("thanks @anna for the help").confidence, "low");
-  assert.deepEqual(found("look up @quiet.harbor.co"), ["handle quiet.harbor.co"]);
+  assert.deepEqual(found("look up @quiet.harbordemo.co"), ["handle quiet.harbordemo.co"]);
 });
 
 test("honest numbers", () => {
@@ -220,8 +220,8 @@ test("honest numbers", () => {
     "binary 1011001110",
     "lottery numbers 04 11 23 31 38 07",
     "pages 12 14 16 18 20 22 24",
-    "weight 5551234567 kg",
-    "https://example.com/item/9125550100?ref=5551234567",
+    "weight 2025550123 kg",
+    "https://example.com/item/9125550100?ref=2025550123",
     "file_9125550100.jpg and user_9125550100 and #9125550100",
     "part no. 6ES7214-1AG40-0XB0",
     "uno dos tres cuatro cinco seis siete ocho",
@@ -267,13 +267,13 @@ test("honest words", () => {
 test("spans are ranges into the original", () => {
   for (const [text, slices] of [
     ["日本語 call +1 (912) 555-0100 ありがとう", ["+1 (912) 555-0100"]],
-    ["ñandú: anna (at) gmail (dot) com, grüße", ["anna (at) gmail (dot) com"]],
+    ["ñandú: sampleuser (at) gmail (dot) com, grüße", ["sampleuser (at) gmail (dot) com"]],
     ["😀😀 加我微信 abc_123 吧 😀", ["加我微信 abc_123"]],
-    ["号码是1️⃣3️⃣8️⃣0️⃣0️⃣1️⃣3️⃣8️⃣0️⃣1️⃣0️⃣。", ["1️⃣3️⃣8️⃣0️⃣0️⃣1️⃣3️⃣8️⃣0️⃣1️⃣0️⃣"]],
-    ["привет, тг @roma_it или почта roma.it@yandex.ru!", ["тг @roma_it", "roma.it@yandex.ru"]],
-    ["é wa.me/5511987650121 é", ["wa.me/5511987650121"]],
+    ["号码是1️⃣5️⃣4️⃣0️⃣0️⃣1️⃣3️⃣8️⃣0️⃣1️⃣0️⃣。", ["1️⃣5️⃣4️⃣0️⃣0️⃣1️⃣3️⃣8️⃣0️⃣1️⃣0️⃣"]],
+    ["привет, тг @roma_it_demo или почта demo.it@yandex.ru!", ["тг @roma_it_demo", "demo.it@yandex.ru"]],
+    ["é wa.me/5520987650121 é", ["wa.me/5520987650121"]],
     ["“nine one two 555 0100” — ok", ["nine one two 555 0100"]],
-    ["电话：１３８００１３８０００。", ["１３８００１３８０００"]],
+    ["电话：１５４００１５４０００。", ["１５４００１５４０００"]],
   ]) {
     const all = find(text);
     assert.deepEqual(
@@ -292,14 +292,14 @@ test("spans are ranges into the original", () => {
 
 test("sorted and never overlapping", () => {
   const text =
-    "wa: +1 912 555 0100, tg @anna_k, anna@gmail.com, 9 1 2 5 5 5 0 1 0 1, t.me/anna_k @other 912-555-0102";
+    "wa: +1 912 555 0100, tg @anna_k_demo, sampleuser@gmail.com, 9 1 2 5 5 5 0 1 0 1, t.me/anna_k_demo @other 912-555-0102";
   const all = find(text);
   assert.equal(all.length, 7);
   for (let i = 1; i < all.length; i++) assert.ok(all[i - 1].span.end <= all[i].span.start);
 });
 
 test("families can be turned off", () => {
-  const text = "wa: +1 912 555 0100, anna@gmail.com, find me @anna_k, 912-555-0102";
+  const text = "wa: +1 912 555 0100, sampleuser@gmail.com, find me @anna_k_demo, 912-555-0102";
   const only = (options) => findWith(text, options).map((f) => f.label);
   const none = { phones: false, emails: false, messengers: false, handles: false };
   assert.deepEqual(only(none), []);
@@ -318,7 +318,7 @@ test("minimum confidence", () => {
   assert.equal(find(text).length, 2);
   assert.equal(findWith(text, { minConfidence: "medium" }).length, 1);
   assert.equal(findWith(text, { minConfidence: "high" }).length, 1);
-  const found = findWith("anna@example.org or +1 912 555 0100", { emails: false, minConfidence: "medium" });
+  const found = findWith("sampleuser@example.org or +1 912 555 0100", { emails: false, minConfidence: "medium" });
   assert.deepEqual(
     found.map((f) => f.value),
     ["+19125550100"],
@@ -411,19 +411,19 @@ test("labels and reasons are stable", () => {
 test("invisible characters do not hide or leak", () => {
   // Zero-width characters inside a number, a handle and an email are
   // skipped: the value is clean, the span covers what was written.
-  const text = "tg: @an​na_k";
+  const text = "tg: @an\u200bna_k_demo";
   const handle = one(text);
-  assert.equal(handle.value, "anna_k");
+  assert.equal(handle.value, "anna_k_demo");
   assert.equal(slice(text, handle.span), text);
-  assert.equal(one("9​1​2-555-01⁠00").value, "9125550100");
-  assert.equal(one("an​na@gma‍il.com").value, "anna@gmail.com");
-  for (const f of find("signal.me/#p/1048575-​-x t.me/anna＿k ａｎｎａ@gmail.com")) {
+  assert.equal(one("9\u200b1\u200b2-555-01\u206000").value, "9125550100");
+  assert.equal(one("sample\u200buser@gma\u200dil.com").value, "sampleuser@gmail.com");
+  for (const f of find("signal.me/#p/1048575-\u200b-x t.me/anna＿k＿demo ｓａｍｐｌｅｕｓｅｒ@gmail.com")) {
     assert.match(f.value, /^[\x00-\x7f]*$/, JSON.stringify(f));
   }
 });
 
 test("odd input", () => {
-  for (const text of ["", " ", "\n\n", "@", "+", "()", "a@", "@.", "+()", "wa:", "at dot at dot", "​️⃣"]) {
+  for (const text of ["", " ", "\n\n", "@", "+", "()", "a@", "@.", "+()", "wa:", "at dot at dot", "\u200b\ufe0f\u20e3"]) {
     assert.deepEqual(find(text), [], JSON.stringify(text));
   }
 });
@@ -431,19 +431,19 @@ test("odd input", () => {
 test("lone surrogates read as U+FFFD", () => {
   // A JavaScript string can hold what a Rust string cannot; it is read as
   // the replacement character, and spans stay valid.
-  const text = "\ud800 call me 912 555 0100 \udc00 wa: @anna_k \ud83d";
+  const text = "\ud800 call me 912 555 0100 \udc00 wa: @anna_k_demo \ud83d";
   const all = find(text);
   assert.deepEqual(
     all.map((f) => [f.label, f.value, slice(text, f.span)]),
     [
       ["phone", "9125550100", "912 555 0100"],
-      ["whatsapp", "anna_k", "wa: @anna_k"],
+      ["whatsapp", "anna_k_demo", "wa: @anna_k_demo"],
     ],
   );
 });
 
 test("the README examples", () => {
-  const text = "call me on nine one two 555 0100 or anna (at) gmail (dot) com";
+  const text = "call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com";
   const all = find(text);
   assert.equal(all[0].label, "phone");
   assert.equal(all[0].value, "9125550100");
@@ -451,7 +451,7 @@ test("the README examples", () => {
   assert.ok(hasReason(all[0], "mixed_digits_and_words"));
   assert.equal(slice(text, all[0].span), "nine one two 555 0100");
   assert.equal(all[1].label, "email");
-  assert.equal(all[1].value, "anna@gmail.com");
+  assert.equal(all[1].value, "sampleuser@gmail.com");
   const wechat = find("加我微信 abc_123");
   assert.deepEqual([wechat[0].label, wechat[0].value], ["wechat", "abc_123"]);
   assert.deepEqual(find("order 4471902288317 ships on 2026-12-11 for $1,299.00"), []);

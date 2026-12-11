@@ -1,5 +1,5 @@
-// Email addresses, plain and written to dodge filters: "anna at gmail dot
-// com", "anna(at)gmail(dot)com", "anna @ gmail . com".
+// Email addresses, plain and written to dodge filters: "sampleuser at gmail
+// dot com", "sampleuser(at)gmail(dot)com", "sampleuser @ gmail . com".
 //
 // The scanner looks for something that can stand for "@", then reads a few
 // tokens to the left for the name and a few to the right for the domain. The
@@ -147,7 +147,7 @@ class Reader {
     let from = this.pieceBefore(at);
     if (from < 0) return null;
     let local = asciiLower(scan.written(from, at));
-    // "tom dot baker", "ana guion bajo 92".
+    // "test dot buyer", "demo guion bajo 92".
     for (let i = 0; i < 3; i++) {
       const m = this.markBefore(from);
       if (!m) break;
@@ -218,7 +218,7 @@ class Reader {
     if (!l) return null;
     const [local, from, spacedLetters] = l;
     const labels = this.domain(at + atLen, atMark === PLAIN);
-    // "look up @quiet.harbor": an @ glued to what follows starts a handle,
+    // "look up @quiet.harbordemo": an @ glued to what follows starts a handle,
     // unless a mail provider follows.
     const tag = is(tokens[at], "@") && tokens[at].space && scan.glued(at + 1);
     if (tag && !(labels.length > 0 && rules.providers.has(labels[0][0]))) return null;

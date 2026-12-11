@@ -118,7 +118,7 @@ class Reader {
 
   /**
    * The number or @handle before an app name that starts at token `at`: "912
-   * 555 0100 is my whatsapp", "@anna_92 on telegram". Gives [value, whether
+   * 555 0100 is my whatsapp", "@anna_92_demo on telegram". Gives [value, whether
    * joining words stood between], or null.
    */
   before(at) {
@@ -135,7 +135,7 @@ class Reader {
     const value = this.phone(this.runTo.get(at));
     if (value) return [value, joined];
     // Walk back over a handle to its "@", or to its start when joining words
-    // stand between: "anna_k on telegram".
+    // stand between: "anna_k_demo on telegram".
     let from = at;
     while (from > 0 && at - from < 40) {
       const token = tokens[from - 1];
@@ -181,13 +181,13 @@ class Reader {
     let invited = direct && !isAny(tokens[to - 1], "?!");
     let joined = false;
     let value = this.after(to, invited, end);
-    // "anna_k on telegram, 912 555 0100 (whatsapp)": what stands right before
+    // "anna_k_demo on telegram, 912 555 0100 (whatsapp)": what stands right before
     // the name is closer than what follows a comma.
     if (value === null || value.far) {
       const found = this.before(from);
       if (found) {
         const [before, withWords] = found;
-        // "5551234567 line": a common word needs joining words.
+        // "2025550123 line": a common word needs joining words.
         if (withWords || (value === null && (cls !== COMMON_WORD || invited))) {
           joined = true;
           value = before;
@@ -195,7 +195,7 @@ class Reader {
       }
     }
     if (value === null && (invitation !== null || cls === NAME)) {
-      // "better on signal, more private, my number +34 677 555 090".
+      // "better on signal, more private, my number +34 757 555 090".
       value = this.nearby(to);
       joined ||= value !== null;
     }
@@ -378,7 +378,7 @@ class Reader {
     const scan = this.scan;
     const tokens = scan.tokens;
     if (!is(tokens[at], "@") || !scan.glued(at + 1)) return null;
-    // "anna@gmail.com" is an email, not a handle.
+    // "sampleuser@gmail.com" is an email, not a handle.
     if (at > 0 && scan.glued(at) && (tokens[at - 1].kind === WORD || tokens[at - 1].kind === DIGITS)) return null;
     const found = scan.handle(at + 1);
     if (!found) return null;
